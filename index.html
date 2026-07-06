@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rhantj · AI Projects</title>
+  <meta name="description" content="rhantj의 AI 프로젝트 포트폴리오 — 감성분석/RAG, 이미지 생성 VAE, 심장질환 예측 ML." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="hero-name">rhantj</h1>
+    <p class="hero-sub">AI Projects</p>
+    <nav class="hero-links" aria-label="External links">
+      <a href="https://github.com/rhantj" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="Projects" class="projects">
+
+      <article class="card">
+        <div class="card-index">01</div>
+        <div class="card-body">
+          <h2 class="card-title">review-check</h2>
+          <p class="card-desc">Steam 게임 리뷰 감성분석 + AI 요약 + RAG Q&amp;A. 직접 학습한 딥러닝 감성분류 모델과 LLM을 결합해 긍/부정을 분류하고 장단점을 요약하며 리뷰 기반 질의응답을 제공하는 웹 데모.</p>
+          <ul class="tags">
+            <li>LSTM</li><li>DistilBERT</li><li>Qwen2.5</li><li>LangChain</li><li>Chroma</li><li>Streamlit</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/rhantj/review-check" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-index">02</div>
+        <div class="card-body">
+          <h2 class="card-title">lpc-sprite-vae</h2>
+          <p class="card-desc">LPC(Liberated Pixel Cup) 64×64 RGBA 스프라이트 프레임을 학습하는 VAE 기반 이미지 생성 프로젝트. 키워드를 조합해 5개 레이어를 각각 CVAE로 생성한 뒤 alpha composite로 합성.</p>
+          <ul class="tags">
+            <li>VAE</li><li>CVAE</li><li>β-VAE</li><li>Perceptual Loss</li><li>TensorFlow</li><li>PyTorch</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/rhantj/lpc-sprite-vae" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-index">03</div>
+        <div class="card-body">
+          <h2 class="card-title">Heart-Disease</h2>
+          <p class="card-desc">심장질환 위험 예측 머신러닝 프로젝트. UCI Heart Failure 데이터셋을 전처리 후 여러 분류 모델을 비교하고, 최종 모델(GradientBoosting)을 Streamlit 앱으로 서빙.</p>
+          <ul class="tags">
+            <li>Logistic Regression</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>Streamlit</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/rhantj/Heart-Disease" target="_blank" rel="noopener">Repository ↗</a>
+            <a class="link-demo" href="https://heartdiseasemachine.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> rhantj</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
