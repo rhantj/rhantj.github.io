@@ -58,11 +58,15 @@ body {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  /* 모바일 브라우저 주소창을 뺀 실제 보이는 높이 */
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* 광폭에서는 좌우 여백을 키워 본문 폭을 1360px로 묶는다 */
+  --gutter: max(8vw, (100% - 1360px) / 2);
   /* 하단 패딩은 footer-label / pageno 영역(3.5vh + 텍스트)을 비워 둔다 */
-  padding: 7vh 8vw 11vh;
+  padding: 7vh var(--gutter) 11vh;
   border-bottom: 1px solid var(--line);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -133,8 +137,8 @@ strong { color: var(--text); font-weight: 650; }
   font-size: 0.72rem;
   letter-spacing: 0.1em;
 }
-.pageno { right: 8vw; font-size: 0.78rem; color: var(--muted); }
-.footer-label { left: 8vw; color: var(--line); }
+.pageno { right: var(--gutter); font-size: 0.78rem; color: var(--muted); }
+.footer-label { left: var(--gutter); color: var(--line); }
 
 /* ---------- 표지 ---------- */
 .doc-type {
@@ -217,6 +221,11 @@ strong { color: var(--text); font-weight: 650; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
 .two-col.lean { grid-template-columns: 1.15fr 1fr; }
 .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+/* grid 아이템 기본값 min-width:auto 때문에 표·긴 단어가 칸을 밀어낸다.
+   0으로 낮춰야 .table-wrap의 가로 스크롤이 실제로 동작한다. */
+.two-col > *,
+.three-col > * { min-width: 0; }
 
 /* ---------- 카드 ---------- */
 .card {
@@ -367,7 +376,7 @@ a:focus-visible,
 }
 
 @media (max-width: 560px) {
-  .slide { padding: 6vh 6vw; }
+  .slide { --gutter: 6vw; padding: 6vh var(--gutter); }
   .pageno, .footer-label { display: none; }
   .meta-row { flex-direction: column; }
   .meta-row .k { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
