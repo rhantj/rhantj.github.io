@@ -367,7 +367,7 @@ a:focus-visible,
 .skip-link:focus { left: 8vw; top: 1rem; }
 
 /* ---------- 반응형 ---------- */
-@media (max-width: 880px) {
+@media (max-width: 1024px) {
   .two-col, .two-col.lean, .three-col { grid-template-columns: 1fr; }
   .toc-item { flex-wrap: wrap; }
   .toc-item .d { margin-left: 0; width: 100%; }
