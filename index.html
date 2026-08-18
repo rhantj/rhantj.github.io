@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contents">본문 바로가기</a>
+  <a class="skip-link" href="#projects">본문 바로가기</a>
   <div class="glow" aria-hidden="true"></div>
 
   <!-- 01 · 표지 -->
@@ -42,202 +42,209 @@
 
   <main>
 
-    <!-- 02 · 목차 -->
-    <section class="slide" id="contents" aria-label="목차">
-      <div class="kicker">Contents</div>
+    <!-- 02 · 프로젝트 -->
+    <section class="slide" id="projects" aria-label="프로젝트">
+      <div class="kicker">Projects</div>
       <h2>프로젝트</h2>
-      <nav class="toc-list" aria-label="프로젝트 목차">
-        <a class="toc-item" href="#work-flow">
-          <span class="num">01</span>
-          <span class="t">work-flow</span>
-          <span class="d">협업·평가 보조 플랫폼 · LLM/RAG/ML</span>
-        </a>
-        <a class="toc-item" href="#review-check">
-          <span class="num">02</span>
-          <span class="t">review-check</span>
-          <span class="d">리뷰 감성분석 · LLM 요약 · RAG Q&amp;A</span>
-        </a>
-        <a class="toc-item" href="#lpc-sprite-vae">
-          <span class="num">03</span>
-          <span class="t">lpc-sprite-vae</span>
-          <span class="d">VAE 기반 스프라이트 이미지 생성</span>
-        </a>
-        <a class="toc-item" href="#heart-disease">
-          <span class="num">04</span>
-          <span class="t">Heart-Disease</span>
-          <span class="d">심장질환 위험 예측 ML</span>
-        </a>
-      </nav>
+      <p class="proj-hint">카드를 누르면 상세 내용이 펼쳐집니다.</p>
+
+      <div class="proj-grid" id="proj-grid">
+
+        <!-- 01 work-flow -->
+        <article class="proj-card c1">
+          <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-work-flow">
+            <span class="num">01</span>
+            <span class="t">work-flow</span>
+            <span class="d">RAG 기반 AI 어시스턴트 — 회의록·업무·산출물을 근거로 답하고, 대화 안에서 업무까지 실행</span>
+            <span class="mini-tags"><span>LangGraph</span><span>pgvector</span><span>FastAPI</span></span>
+            <span class="more">자세히 보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="proj-close" type="button" aria-label="work-flow 상세 닫기" hidden>닫기 ✕</button>
+          <div class="proj-detail" id="detail-work-flow" hidden>
+            <div class="two-col lean">
+              <div>
+                <p style="margin-bottom:1rem;">
+                  팀이 쌓아 온 <strong>회의록 · 업무 · 산출물</strong>을 근거로 답하고,
+                  대화 안에서 업무 등록까지 실행하는 <strong>RAG 기반 AI 어시스턴트</strong>.
+                </p>
+                <ul class="clean">
+                  <li>회의록·업무·산출물을 임베딩해 <span class="hl">pgvector</span>에 적재하고, 질문에 <span class="hl">출처를 붙여</span> 답변</li>
+                  <li><span class="hl2">LangGraph</span> 그래프가 단순 질의응답과 “업무 만들어줘” 같은 실행형 커맨드를 분기 처리</li>
+                  <li>실행형 커맨드는 <span class="hl3">사용자 확인(interrupt)</span>을 거친 뒤에만 실제 데이터에 반영</li>
+                  <li>문서·음성·영상 회의록을 Whisper STT로 텍스트화해 어시스턴트의 지식 소스로 연결</li>
+                </ul>
+              </div>
+              <div class="card accent-l">
+                <h3>어시스턴트 파이프라인</h3>
+                <p style="font-size:0.88rem; margin-bottom:0.8rem;">
+                  검색과 생성을 분리해, 답변에는 항상 참조한 문서를 함께 돌려준다.
+                  데이터를 바꾸는 커맨드는 확인 단계를 통과해야만 실행된다.
+                </p>
+                <div class="arch-flow vert">
+                  <span class="arch-box">질문 (React 채팅 UI)</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box">pgvector 유사도 검색 — 회의록 · 업무 · 산출물</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box z">LangGraph 라우팅 — 질의응답 / 실행형</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box">답변 + 출처 · 확인 후 업무 반영</span>
+                </div>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>LangGraph</li><li>pgvector</li><li>bge-m3</li><li>Ollama</li>
+              <li>FastAPI</li><li>PostgreSQL 17</li><li>Whisper</li><li>React</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/rhantj/work-flow" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="demo" href="https://t3-workflow-ai.site" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 review-check -->
+        <article class="proj-card c2">
+          <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-review-check">
+            <span class="num">02</span>
+            <span class="t">review-check</span>
+            <span class="d">Steam 리뷰 641만 건 감성분석 — LSTM·DistilBERT 비교, LLM 요약과 RAG Q&amp;A</span>
+            <span class="mini-tags"><span>DistilBERT</span><span>LangChain</span><span>Streamlit</span></span>
+            <span class="more">자세히 보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="proj-close" type="button" aria-label="review-check 상세 닫기" hidden>닫기 ✕</button>
+          <div class="proj-detail" id="detail-review-check" hidden>
+            <div class="two-col lean">
+              <div>
+                <p style="margin-bottom:1rem;">
+                  Steam 게임 리뷰 641만 건에서 균형 샘플을 뽑아 감성을 분류하고,
+                  LLM이 장단점을 요약하며, RAG가 근거를 붙여 답하는 웹 데모.
+                </p>
+                <ul class="clean">
+                  <li>불균형(82:18) 데이터의 <span class="hl">다수 클래스 붕괴</span>를 진단하고 균형 샘플링으로 해결</li>
+                  <li>비사전학습(LSTM)과 사전학습(DistilBERT)을 같은 조건에서 비교해 <strong>전이학습 효과를 정량 검증</strong></li>
+                  <li>분류 결과를 LLM에 넘겨 총평·장점 3·단점 3을 생성, 검색 결과를 넘기면 근거 기반 Q&amp;A</li>
+                </ul>
+              </div>
+              <div class="card accent2-l">
+                <h3>모델 비교</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>모델</th><th>Accuracy</th><th>F1</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>LSTM (비사전학습)</td><td>0.763</td><td>0.753</td></tr>
+                      <tr class="best"><td><strong>DistilBERT</strong></td><td><strong>0.856</strong></td><td><strong>0.855</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note">동일 데이터 · 동일 분할 · seed 고정. 격차 +9.3%p</p>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>LSTM</li><li>DistilBERT</li><li>Qwen2.5</li><li>LangChain</li><li>Chroma</li><li>Streamlit</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/rhantj/review-check" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="demo" href="https://review-check-oyfyk5sun59hw3tinasxkr.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 lpc-sprite-vae -->
+        <article class="proj-card c3">
+          <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-lpc-sprite-vae">
+            <span class="num">03</span>
+            <span class="t">lpc-sprite-vae</span>
+            <span class="d">VAE 기반 64×64 스프라이트 생성 — 레이어별 CVAE 생성 후 alpha composite 합성</span>
+            <span class="mini-tags"><span>CVAE</span><span>β-VAE</span><span>PyTorch</span></span>
+            <span class="more">자세히 보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="proj-close" type="button" aria-label="lpc-sprite-vae 상세 닫기" hidden>닫기 ✕</button>
+          <div class="proj-detail" id="detail-lpc-sprite-vae" hidden>
+            <div class="two-col lean">
+              <div>
+                <p style="margin-bottom:1rem;">
+                  LPC(Liberated Pixel Cup) <strong>64×64 RGBA 스프라이트</strong> 프레임을 학습하는
+                  VAE 기반 이미지 생성 프로젝트.
+                </p>
+                <ul class="clean">
+                  <li>키워드 조합으로 <span class="hl3">5개 레이어를 각각 CVAE로 생성</span>한 뒤 alpha composite로 합성</li>
+                  <li>β-VAE로 잠재공간 정규화, Perceptual Loss로 픽셀 단위 뭉개짐 완화</li>
+                  <li>TensorFlow / PyTorch 두 구현을 비교하며 학습 안정성 검증</li>
+                </ul>
+              </div>
+              <div class="card accent3-l">
+                <h3>생성 파이프라인</h3>
+                <div class="arch-flow vert">
+                  <span class="arch-box">키워드 조합 입력</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box z">레이어별 CVAE × 5</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box">Alpha Composite</span>
+                  <span class="arch-arrow">↓</span>
+                  <span class="arch-box">64×64 RGBA 스프라이트</span>
+                </div>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>VAE</li><li>CVAE</li><li>β-VAE</li><li>Perceptual Loss</li><li>TensorFlow</li><li>PyTorch</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/rhantj/lpc-sprite-vae" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="demo" href="https://lpcsprite.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Heart-Disease -->
+        <article class="proj-card c4">
+          <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-heart-disease">
+            <span class="num">04</span>
+            <span class="t">Heart-Disease</span>
+            <span class="d">UCI 데이터 기반 심장질환 위험 예측 — 모델 비교 후 GradientBoosting 배포</span>
+            <span class="mini-tags"><span>XGBoost</span><span>LightGBM</span><span>Streamlit</span></span>
+            <span class="more">자세히 보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="proj-close" type="button" aria-label="Heart-Disease 상세 닫기" hidden>닫기 ✕</button>
+          <div class="proj-detail" id="detail-heart-disease" hidden>
+            <div class="two-col lean">
+              <div>
+                <p style="margin-bottom:1rem;">
+                  UCI Heart Failure 데이터셋 기반 <strong>심장질환 위험 예측</strong> 머신러닝 프로젝트.
+                </p>
+                <ul class="clean">
+                  <li>결측·이상치 처리와 스케일링을 거친 전처리 파이프라인 구성</li>
+                  <li>여러 분류 모델을 <span class="hl">동일 조건에서 비교</span>해 최적 모델 선정</li>
+                  <li>최종 모델(GradientBoosting)을 Streamlit 앱으로 서빙</li>
+                </ul>
+              </div>
+              <div class="card accent-l">
+                <h3>비교 모델</h3>
+                <ul class="clean" style="margin-top:0.5rem;">
+                  <li style="font-size:0.9rem;">Logistic Regression — 해석 가능한 기준선</li>
+                  <li style="font-size:0.9rem;">Random Forest — 비선형 상호작용 포착</li>
+                  <li style="font-size:0.9rem;">XGBoost · LightGBM — 부스팅 계열 성능 비교</li>
+                  <li style="font-size:0.9rem;"><span class="hl">GradientBoosting</span> — 최종 채택 후 배포</li>
+                </ul>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>Logistic Regression</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>Streamlit</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/rhantj/Heart-Disease" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="demo" href="https://heartdiseasemachine.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
       <div class="footer-label">RHANTJ</div>
       <div class="pageno">02</div>
     </section>
 
-    <!-- 03 · work-flow -->
-    <article class="slide" id="work-flow" aria-label="work-flow">
-      <div class="kicker">01 · Project</div>
-      <h2>work-flow</h2>
-      <div class="two-col lean">
-        <div>
-          <p style="margin-bottom:1rem;">
-            팀 프로젝트의 <strong>회의록 → 업무 → 진행률 → 산출물 → 기여도</strong>를
-            하나의 데이터 흐름으로 잇는 협업·평가 보조 플랫폼.
-          </p>
-          <ul class="clean">
-            <li>회의록(문서/음성/영상)을 올리면 <span class="hl">요약·결정사항·To-Do</span>가 자동 생성돼 업무 보드에 반영</li>
-            <li><span class="hl2">LightGBM</span>이 마감·진행률·담당자 업무량으로 지연 위험과 업무 편중을 예측</li>
-            <li><span class="hl3">pgvector RAG</span> 어시스턴트가 회의록·업무·산출물을 근거로 출처를 붙여 답변</li>
-            <li>심사자 전용 기여도 분석 — 업무·회의·GitHub 활동을 집계해 근거 제시</li>
-          </ul>
-        </div>
-        <div class="card accent-l">
-          <h3>아키텍처</h3>
-          <p style="font-size:0.88rem; margin-bottom:0.8rem;">
-            인증·트랜잭션은 Spring, ML·LLM 생태계는 Python이 강해 역할을 나눴다.
-            FastAPI는 외부에 열지 않고 내부 API 키로만 호출된다.
-          </p>
-          <div class="arch-flow" style="flex-direction:column; align-items:flex-start; gap:0.5rem;">
-            <span class="arch-box">React (Vite · nginx)</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box">Spring Boot — 인증 · RBAC · 도메인</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box z">FastAPI — LLM · RAG · ML 추론</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box">PostgreSQL + pgvector · Redis</span>
-          </div>
-        </div>
-      </div>
-      <ul class="tags">
-        <li>Spring Boot</li><li>FastAPI</li><li>React</li><li>LangGraph</li>
-        <li>pgvector</li><li>LightGBM</li><li>Whisper</li><li>Docker</li>
-      </ul>
-      <div class="links">
-        <a href="https://github.com/rhantj/work-flow" target="_blank" rel="noopener">Repository ↗</a>
-        <a class="demo" href="https://t3-workflow-ai.site" target="_blank" rel="noopener">Live Demo ↗</a>
-      </div>
-      <div class="footer-label">RHANTJ</div>
-      <div class="pageno">03</div>
-    </article>
-
-    <!-- 04 · review-check -->
-    <article class="slide" id="review-check" aria-label="review-check">
-      <div class="kicker">02 · Project</div>
-      <h2>review-check</h2>
-      <div class="two-col lean">
-        <div>
-          <p style="margin-bottom:1rem;">
-            Steam 게임 리뷰 641만 건에서 균형 샘플을 뽑아 감성을 분류하고,
-            LLM이 장단점을 요약하며, RAG가 근거를 붙여 답하는 웹 데모.
-          </p>
-          <ul class="clean">
-            <li>불균형(82:18) 데이터의 <span class="hl">다수 클래스 붕괴</span>를 진단하고 균형 샘플링으로 해결</li>
-            <li>비사전학습(LSTM)과 사전학습(DistilBERT)을 같은 조건에서 비교해 <strong>전이학습 효과를 정량 검증</strong></li>
-            <li>분류 결과를 LLM에 넘겨 총평·장점 3·단점 3을 생성, 검색 결과를 넘기면 근거 기반 Q&amp;A</li>
-          </ul>
-        </div>
-        <div class="card accent2-l">
-          <h3>모델 비교</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>모델</th><th>Accuracy</th><th>F1</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>LSTM (비사전학습)</td><td>0.763</td><td>0.753</td></tr>
-                <tr class="best"><td><strong>DistilBERT</strong></td><td><strong>0.856</strong></td><td><strong>0.855</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">동일 데이터 · 동일 분할 · seed 고정. 격차 +9.3%p</p>
-        </div>
-      </div>
-      <ul class="tags">
-        <li>LSTM</li><li>DistilBERT</li><li>Qwen2.5</li><li>LangChain</li><li>Chroma</li><li>Streamlit</li>
-      </ul>
-      <div class="links">
-        <a href="https://github.com/rhantj/review-check" target="_blank" rel="noopener">Repository ↗</a>
-        <a class="demo" href="https://review-check-oyfyk5sun59hw3tinasxkr.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
-      </div>
-      <div class="footer-label">RHANTJ</div>
-      <div class="pageno">04</div>
-    </article>
-
-    <!-- 05 · lpc-sprite-vae -->
-    <article class="slide" id="lpc-sprite-vae" aria-label="lpc-sprite-vae">
-      <div class="kicker">03 · Project</div>
-      <h2>lpc-sprite-vae</h2>
-      <div class="two-col lean">
-        <div>
-          <p style="margin-bottom:1rem;">
-            LPC(Liberated Pixel Cup) <strong>64×64 RGBA 스프라이트</strong> 프레임을 학습하는
-            VAE 기반 이미지 생성 프로젝트.
-          </p>
-          <ul class="clean">
-            <li>키워드 조합으로 <span class="hl3">5개 레이어를 각각 CVAE로 생성</span>한 뒤 alpha composite로 합성</li>
-            <li>β-VAE로 잠재공간 정규화, Perceptual Loss로 픽셀 단위 뭉개짐 완화</li>
-            <li>TensorFlow / PyTorch 두 구현을 비교하며 학습 안정성 검증</li>
-          </ul>
-        </div>
-        <div class="card accent3-l">
-          <h3>생성 파이프라인</h3>
-          <div class="arch-flow" style="flex-direction:column; align-items:flex-start; gap:0.5rem;">
-            <span class="arch-box">키워드 조합 입력</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box z">레이어별 CVAE × 5</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box">Alpha Composite</span>
-            <span class="arch-arrow">↓</span>
-            <span class="arch-box">64×64 RGBA 스프라이트</span>
-          </div>
-        </div>
-      </div>
-      <ul class="tags">
-        <li>VAE</li><li>CVAE</li><li>β-VAE</li><li>Perceptual Loss</li><li>TensorFlow</li><li>PyTorch</li>
-      </ul>
-      <div class="links">
-        <a href="https://github.com/rhantj/lpc-sprite-vae" target="_blank" rel="noopener">Repository ↗</a>
-        <a class="demo" href="https://lpcsprite.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
-      </div>
-      <div class="footer-label">RHANTJ</div>
-      <div class="pageno">05</div>
-    </article>
-
-    <!-- 06 · Heart-Disease -->
-    <article class="slide" id="heart-disease" aria-label="Heart-Disease">
-      <div class="kicker">04 · Project</div>
-      <h2>Heart-Disease</h2>
-      <div class="two-col lean">
-        <div>
-          <p style="margin-bottom:1rem;">
-            UCI Heart Failure 데이터셋 기반 <strong>심장질환 위험 예측</strong> 머신러닝 프로젝트.
-          </p>
-          <ul class="clean">
-            <li>결측·이상치 처리와 스케일링을 거친 전처리 파이프라인 구성</li>
-            <li>여러 분류 모델을 <span class="hl">동일 조건에서 비교</span>해 최적 모델 선정</li>
-            <li>최종 모델(GradientBoosting)을 Streamlit 앱으로 서빙</li>
-          </ul>
-        </div>
-        <div class="card accent-l">
-          <h3>비교 모델</h3>
-          <ul class="clean" style="margin-top:0.5rem;">
-            <li style="font-size:0.9rem;">Logistic Regression — 해석 가능한 기준선</li>
-            <li style="font-size:0.9rem;">Random Forest — 비선형 상호작용 포착</li>
-            <li style="font-size:0.9rem;">XGBoost · LightGBM — 부스팅 계열 성능 비교</li>
-            <li style="font-size:0.9rem;"><span class="hl">GradientBoosting</span> — 최종 채택 후 배포</li>
-          </ul>
-        </div>
-      </div>
-      <ul class="tags">
-        <li>Logistic Regression</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>Streamlit</li>
-      </ul>
-      <div class="links">
-        <a href="https://github.com/rhantj/Heart-Disease" target="_blank" rel="noopener">Repository ↗</a>
-        <a class="demo" href="https://heartdiseasemachine.streamlit.app/" target="_blank" rel="noopener">Live Demo ↗</a>
-      </div>
-      <div class="footer-label">RHANTJ</div>
-      <div class="pageno">06</div>
-    </article>
-
-    <!-- 07 · 기술 스택 -->
+    <!-- 03 · 기술 스택 -->
     <section class="slide" id="stack" aria-label="기술 스택">
       <div class="kicker">Appendix</div>
       <h2>기술 스택</h2>
@@ -260,7 +267,7 @@
       </div>
       <p class="note">각 프로젝트의 상세 스택과 버전 근거는 저장소 README에 정리되어 있습니다.</p>
       <div class="footer-label">RHANTJ</div>
-      <div class="pageno">07</div>
+      <div class="pageno">03</div>
     </section>
 
   </main>
@@ -274,11 +281,105 @@
     </div>
     <p class="note" style="margin-top:2.5rem;">© <span id="year"></span> rhantj</p>
     <div class="footer-label">RHANTJ</div>
-    <div class="pageno">08</div>
+    <div class="pageno">04</div>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* 프로젝트 카드 확대 — FLIP(transform만 애니메이션)으로 리플로우 없이 커지게 한다 */
+    (function () {
+      var grid = document.getElementById('proj-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.proj-card'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var openCard = null;
+
+      function parts(card) {
+        return {
+          head: card.querySelector('.proj-head'),
+          detail: card.querySelector('.proj-detail'),
+          close: card.querySelector('.proj-close')
+        };
+      }
+
+      /* first: 전환 전 사각형, 전환 후 위치에서 역변환을 걸었다가 identity로 되돌린다 */
+      function flip(card, first) {
+        if (reduce) return;
+        var last = card.getBoundingClientRect();
+        if (!last.width || !last.height) return;
+        var dx = first.left - last.left;
+        var dy = first.top - last.top;
+        var sx = first.width / last.width;
+        var sy = first.height / last.height;
+        card.style.transition = 'none';
+        card.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+        card.getBoundingClientRect();
+        card.style.transition = 'transform 420ms var(--ease)';
+        card.style.transform = 'none';
+      }
+
+      /* 흐려진 카드는 pointer-events만으로는 Tab 이동을 못 막으므로 inert로 잠근다 */
+      function lockOthers(current) {
+        cards.forEach(function (c) { c.inert = !!current && c !== current; });
+      }
+
+      function open(card) {
+        if (openCard) collapse(openCard, true);
+        var el = parts(card);
+        var first = card.getBoundingClientRect();
+        card.classList.add('is-open');
+        grid.classList.add('has-open');
+        el.detail.hidden = false;
+        el.close.hidden = false;
+        el.head.setAttribute('aria-expanded', 'true');
+        card.scrollTop = 0;
+        flip(card, first);
+        lockOthers(card);
+        openCard = card;
+        el.close.focus();
+        /* display 해제와 목표 opacity가 같은 프레임에 커밋되면 페이드가 재생되지 않는다 */
+        requestAnimationFrame(function () {
+          if (openCard === card) el.detail.classList.add('show');
+        });
+      }
+
+      function collapse(card, silent) {
+        var el = parts(card);
+        var first = card.getBoundingClientRect();
+        card.classList.remove('is-open');
+        grid.classList.remove('has-open');
+        el.detail.classList.remove('show');
+        el.detail.hidden = true;
+        el.close.hidden = true;
+        el.head.setAttribute('aria-expanded', 'false');
+        flip(card, first);
+        lockOthers(null);
+        openCard = null;
+        if (!silent) el.head.focus();
+      }
+
+      cards.forEach(function (card) {
+        var el = parts(card);
+        el.head.addEventListener('click', function () {
+          card.classList.contains('is-open') ? collapse(card) : open(card);
+        });
+        el.close.addEventListener('click', function () { collapse(card); });
+        card.addEventListener('transitionend', function (e) {
+          /* transform 인라인 값이 남으면 CSS의 hover 리프트를 영구히 덮어쓴다 */
+          if (e.propertyName === 'transform') {
+            card.style.transition = '';
+            card.style.transform = '';
+          }
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && openCard) { e.preventDefault(); collapse(openCard); }
+      });
+
+      window.hasOpenProject = function () { return !!openCard; };
+    })();
 
     (function () {
       var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
@@ -301,6 +402,8 @@
       document.addEventListener('keydown', function (e) {
         var tag = (e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea') return;
+        /* 카드가 펼쳐져 있으면 방향키는 카드 내부 스크롤에 양보한다 */
+        if (window.hasOpenProject && window.hasOpenProject()) return;
 
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
           e.preventDefault(); go(idx + 1);
