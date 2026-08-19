@@ -25,25 +25,27 @@
     </div>
   </nav>
 
-  <!-- 히어로 -->
+  <!-- 히어로 — 벤토 -->
   <header class="hero section" id="top" aria-label="소개">
-    <p class="eyebrow">AI · Data · Backend Portfolio</p>
-    <h1>고무서<br><span class="accent">AI · Data · Backend</span></h1>
-    <p class="hero-sub">
-      LLM·RAG·ML 파이프라인과 그것을 서비스로 만드는 백엔드를 함께 설계하고 구현합니다.
-    </p>
-    <div class="meta-card">
-      <div class="meta-row">
-        <div class="k">GitHub</div>
-        <div class="v"><a href="https://github.com/rhantj" target="_blank" rel="noopener">@rhantj ↗</a></div>
+    <div class="bento hero-bento">
+      <div class="tile tile-intro">
+        <p class="eyebrow">AI · Data · Backend Portfolio</p>
+        <h1>고무서<br><span class="accent">모델부터 배포까지</span></h1>
+        <p class="hero-sub">
+          LLM·RAG·ML 파이프라인과 그것을 서비스로 만드는 백엔드를 함께 설계하고 구현합니다.
+        </p>
       </div>
-      <div class="meta-row">
-        <div class="k">주요 분야</div>
-        <div class="v">LLM · RAG · 감성분석 · 생성모델 · Spring Boot · FastAPI</div>
+      <div class="tile tile-stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">프로젝트 · 전체 배포 완료</span>
       </div>
-      <div class="meta-row">
-        <div class="k">프로젝트</div>
-        <div class="v">4건 (전체 배포 완료)</div>
+      <div class="tile tile-fields">
+        <span class="tile-k">주요 분야</span>
+        <span class="tile-v">LLM · RAG · 감성분석 · 생성모델<br>Spring Boot · FastAPI</span>
+      </div>
+      <div class="tile tile-gh">
+        <span class="tile-k">GitHub</span>
+        <a class="tile-v" href="https://github.com/rhantj" target="_blank" rel="noopener">@rhantj ↗</a>
       </div>
     </div>
     <a class="scroll-cue" href="#projects"><span aria-hidden="true">↓</span> 프로젝트 보기</a>
@@ -62,7 +64,7 @@
         <!-- 01 work-flow -->
         <article class="proj-card c1">
           <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-work-flow">
-            <span class="num">01</span>
+            <span class="num">01 · LLM / RAG</span>
             <span class="t">work-flow</span>
             <span class="d">RAG 기반 AI 어시스턴트 — 회의록·업무·산출물을 근거로 답하고, 대화 안에서 업무까지 실행</span>
             <span class="mini-tags"><span>LangGraph</span><span>pgvector</span><span>FastAPI</span></span>
@@ -114,7 +116,7 @@
         <!-- 02 review-check -->
         <article class="proj-card c2">
           <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-review-check">
-            <span class="num">02</span>
+            <span class="num">02 · NLP</span>
             <span class="t">review-check</span>
             <span class="d">Steam 리뷰 641만 건 감성분석 — LSTM·DistilBERT 비교, LLM 요약과 RAG Q&amp;A</span>
             <span class="mini-tags"><span>DistilBERT</span><span>LangChain</span><span>Streamlit</span></span>
@@ -163,7 +165,7 @@
         <!-- 03 lpc-sprite-vae -->
         <article class="proj-card c3">
           <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-lpc-sprite-vae">
-            <span class="num">03</span>
+            <span class="num">03 · Generative</span>
             <span class="t">lpc-sprite-vae</span>
             <span class="d">VAE 기반 64×64 스프라이트 생성 — 레이어별 CVAE 생성 후 alpha composite 합성</span>
             <span class="mini-tags"><span>CVAE</span><span>β-VAE</span><span>PyTorch</span></span>
@@ -209,7 +211,7 @@
         <!-- 04 Heart-Disease -->
         <article class="proj-card c4">
           <button class="proj-head" type="button" aria-expanded="false" aria-controls="detail-heart-disease">
-            <span class="num">04</span>
+            <span class="num">04 · ML</span>
             <span class="t">Heart-Disease</span>
             <span class="d">UCI 데이터 기반 심장질환 위험 예측 — 모델 비교 후 GradientBoosting 배포</span>
             <span class="mini-tags"><span>XGBoost</span><span>LightGBM</span><span>Streamlit</span></span>
@@ -251,26 +253,43 @@
       </div>
     </section>
 
-    <!-- 기술 스택 -->
+    <!-- 기술 스택 — 벤토 -->
     <section class="section" id="stack" aria-label="기술 스택">
       <div class="kicker">Stack</div>
       <h2>기술 스택</h2>
-      <div class="table-wrap" style="max-width:920px;">
-        <table>
-          <thead>
-            <tr><th>구성</th><th>기술</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Languages</strong></td><td>Python · Java · TypeScript · JavaScript · C++ · C · C#</td></tr>
-            <tr><td><strong>Frontend</strong></td><td>React 19 · Vite · TypeScript · Tailwind CSS</td></tr>
-            <tr><td><strong>Backend</strong></td><td>Spring Boot 3.5 · FastAPI · JPA · Flyway</td></tr>
-            <tr><td><strong>Data</strong></td><td>PostgreSQL + pgvector · Redis · Chroma</td></tr>
-            <tr><td><strong>LLM / RAG</strong></td><td>LangGraph · LangChain · Ollama · Hugging Face · sentence-transformers</td></tr>
-            <tr><td><strong>ML</strong></td><td>PyTorch · TensorFlow · scikit-learn · LightGBM · XGBoost · MLflow</td></tr>
-            <tr><td><strong>Infra</strong></td><td>Docker Compose · nginx · GitHub Actions · OCI</td></tr>
-            <tr><td><strong>Graphics</strong></td><td>Unity · VFX</td></tr>
-          </tbody>
-        </table>
+      <div class="bento stack-bento">
+        <div class="tile">
+          <span class="tile-k">Languages</span>
+          <span class="tile-v">Python · Java · TypeScript · JavaScript · C++ · C · C#</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">Frontend</span>
+          <span class="tile-v">React 19 · Vite · TypeScript · Tailwind CSS</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">Backend</span>
+          <span class="tile-v">Spring Boot 3.5 · FastAPI · JPA · Flyway</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">Data</span>
+          <span class="tile-v">PostgreSQL + pgvector · Redis · Chroma</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">LLM / RAG</span>
+          <span class="tile-v">LangGraph · LangChain · Ollama · Hugging Face · sentence-transformers</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">ML</span>
+          <span class="tile-v">PyTorch · TensorFlow · scikit-learn · LightGBM · XGBoost · MLflow</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">Infra</span>
+          <span class="tile-v">Docker Compose · nginx · GitHub Actions · OCI</span>
+        </div>
+        <div class="tile">
+          <span class="tile-k">Graphics</span>
+          <span class="tile-v">Unity · VFX</span>
+        </div>
       </div>
       <p class="note">각 프로젝트의 상세 스택과 버전 근거는 저장소 README에 정리되어 있습니다.</p>
     </section>
@@ -278,13 +297,17 @@
   </main>
 
   <footer class="section site-footer" id="contact" aria-label="연락처">
-    <div class="kicker">Contact</div>
-    <h2>함께 만들 것이 있다면</h2>
-    <div class="links" style="margin-top:0;">
-      <a href="https://github.com/rhantj" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="demo" href="https://github.com/rhantj?tab=repositories" target="_blank" rel="noopener">전체 저장소 ↗</a>
+    <div class="tile tile-contact">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>함께 만들 것이 있다면</h2>
+      </div>
+      <div class="links" style="margin-top:0;">
+        <a href="https://github.com/rhantj" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="demo" href="https://github.com/rhantj?tab=repositories" target="_blank" rel="noopener">전체 저장소 ↗</a>
+      </div>
     </div>
-    <p class="note" style="margin-top:2.5rem;">© <span id="year"></span> rhantj</p>
+    <p class="note" style="margin-top:2rem;">© <span id="year"></span> rhantj</p>
   </footer>
 
   <script>

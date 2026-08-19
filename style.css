@@ -1,6 +1,6 @@
 /* ============================================================
-   고무서 · AI Projects — 다크 에디토리얼 웹사이트
-   슬라이드(덱) 골격을 걷어내고 자연 높이 섹션 + 고정 내비로 재구성
+   고무서 · AI Projects — 다크 벤토 레이아웃
+   자연 높이 섹션 + 고정 내비는 유지하고, 히어로·스택을 벤토 타일로 재구성
    ============================================================ */
 
 :root {
@@ -16,6 +16,14 @@
   --accent-3: #a78bfa;
   --grid: rgba(255, 255, 255, 0.035);
 
+  /* ---- 액센트 틴트(타일 배경/테두리) — 각 액센트를 배경 밝기로 낮춘 값 ---- */
+  --tint-1-bg: #1c1713;
+  --tint-1-line: #3a2a20;
+  --tint-2-bg: #131c1b;
+  --tint-2-line: #1f3735;
+  --tint-3-bg: #17141f;
+  --tint-3-line: #2d2740;
+
   /* ---- 타이포 ---- */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
@@ -25,6 +33,7 @@
   --nav-h: 60px;
   --gutter: max(6vw, (100% - 1200px) / 2);
   --space-section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  --radius-tile: 18px;
 
   /* ---- 모션 ---- */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -141,8 +150,8 @@ body {
 
 /* ---------- 타이포그래피 ---------- */
 h1 {
-  font-size: clamp(2.4rem, 1.2rem + 4vw, 5rem);
-  line-height: 1.02;
+  font-size: clamp(2.2rem, 1.1rem + 3.6vw, 4.2rem);
+  line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -193,47 +202,83 @@ strong { color: var(--text); font-weight: 650; }
   flex: none;
 }
 
-/* ---------- 히어로 ---------- */
+/* ---------- 벤토 공통 ---------- */
+.bento {
+  display: grid;
+  gap: 1rem;
+}
+
+.tile {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+  padding: 1.5rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tile-k {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tile-v {
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+a.tile-v {
+  color: var(--accent-2);
+  text-decoration: none;
+  align-self: flex-start;
+}
+a.tile-v:hover { text-decoration: underline; }
+
+/* ---------- 히어로 벤토 ---------- */
+.hero-bento {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.hero-bento .tile-intro {
+  grid-column: span 4;
+  grid-row: span 2;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+}
+.hero-bento .tile-stat { grid-column: span 2; justify-content: center; }
+.hero-bento .tile-fields { grid-column: span 2; justify-content: center; }
+.hero-bento .tile-gh { grid-column: span 6; flex-direction: row; align-items: baseline; justify-content: space-between; }
+
 .eyebrow {
   font-family: var(--font-mono);
   color: var(--muted);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   font-size: 0.8rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .hero-sub {
   max-width: 640px;
-  margin-top: 1.6rem;
+  margin-top: 1.4rem;
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
 }
 
-.meta-card {
-  margin-top: 3rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, var(--surface), var(--bg));
-  max-width: 560px;
-  overflow: hidden;
+.stat-num {
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-2);
 }
-.meta-row { display: flex; border-bottom: 1px solid var(--line); }
-.meta-row:last-child { border-bottom: none; }
-.meta-row .k {
-  width: 130px;
-  flex: none;
-  padding: 1rem 1.4rem;
-  background: var(--surface-2);
-  font-weight: 650;
-  font-size: 0.95rem;
-  border-right: 1px solid var(--line);
-}
-.meta-row .v { padding: 1rem 1.4rem; font-size: 0.95rem; }
-.meta-row .v a { color: var(--accent-2); text-decoration: none; }
-.meta-row .v a:hover { text-decoration: underline; }
+.stat-label { font-size: 0.88rem; color: var(--muted); }
 
 .scroll-cue {
-  margin-top: 3.2rem;
+  margin-top: 2.6rem;
   align-self: flex-start;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -257,24 +302,26 @@ strong { color: var(--text); font-weight: 650; }
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
+  gap: 1rem;
 }
 
+/* 액센트별 틴트 타일 — 왼쪽 보더 대신 배경·테두리 전체에 색을 스민다 */
 .proj-card {
   --c: var(--accent);
+  --tint-bg: var(--tint-1-bg);
+  --tint-line: var(--tint-1-line);
   position: relative;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--c);
-  border-radius: 12px;
-  background: linear-gradient(180deg, var(--surface), var(--bg));
+  border: 1px solid var(--tint-line);
+  border-radius: var(--radius-tile);
+  background: linear-gradient(180deg, var(--tint-bg), var(--bg));
   overflow: hidden;
   transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
     opacity var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.proj-card.c1 { --c: var(--accent); }
-.proj-card.c2 { --c: var(--accent-2); }
-.proj-card.c3 { --c: var(--accent-3); }
-.proj-card.c4 { --c: var(--accent); }
+.proj-card.c1 { --c: var(--accent); --tint-bg: var(--tint-1-bg); --tint-line: var(--tint-1-line); }
+.proj-card.c2 { --c: var(--accent-2); --tint-bg: var(--tint-2-bg); --tint-line: var(--tint-2-line); }
+.proj-card.c3 { --c: var(--accent-3); --tint-bg: var(--tint-3-bg); --tint-line: var(--tint-3-line); }
+.proj-card.c4 { --c: var(--accent); --tint-bg: var(--tint-1-bg); --tint-line: var(--tint-1-line); }
 
 .proj-card:hover:not(.is-open) {
   border-color: var(--c);
@@ -289,7 +336,7 @@ strong { color: var(--text); font-weight: 650; }
   gap: 0.55rem;
   width: 100%;
   height: 100%;
-  padding: 1.5rem 1.6rem;
+  padding: 1.5rem 1.7rem;
   border: 0;
   background: none;
   color: inherit;
@@ -299,8 +346,9 @@ strong { color: var(--text); font-weight: 650; }
 }
 .proj-head .num {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--c);
 }
 .proj-head .t {
@@ -328,9 +376,9 @@ strong { color: var(--text); font-weight: 650; }
   font-size: 0.72rem;
   color: var(--muted);
   padding: 0.22rem 0.55rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--tint-line);
   border-radius: 6px;
-  background: var(--surface-2);
+  background: rgba(255, 255, 255, 0.03);
 }
 .proj-head .more {
   font-family: var(--font-mono);
@@ -372,7 +420,7 @@ strong { color: var(--text); font-weight: 650; }
 .proj-card.is-open .proj-detail { padding-bottom: 1.3rem; }
 
 .proj-detail {
-  padding: 0 1.6rem 1.7rem;
+  padding: 0 1.7rem 1.7rem;
   opacity: 0;
   transition: opacity 220ms var(--ease) 120ms;
 }
@@ -411,7 +459,7 @@ strong { color: var(--text); font-weight: 650; }
 .two-col > *,
 .three-col > * { min-width: 0; }
 
-/* ---------- 카드 ---------- */
+/* ---------- 카드 (프로젝트 상세 내부) ---------- */
 .card {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -422,6 +470,12 @@ strong { color: var(--text); font-weight: 650; }
 .card.accent-l { border-left: 3px solid var(--accent); }
 .card.accent2-l { border-left: 3px solid var(--accent-2); }
 .card.accent3-l { border-left: 3px solid var(--accent-3); }
+
+/* ---------- 스택 벤토 ---------- */
+.stack-bento {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1100px;
+}
 
 /* ---------- 리스트 ---------- */
 ul.clean { list-style: none; }
@@ -441,7 +495,7 @@ ul.clean li::before {
   top: 0;
 }
 
-/* ---------- 표 ---------- */
+/* ---------- 표 (프로젝트 상세 내부) ---------- */
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { padding: 0.72rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
 th {
@@ -531,6 +585,18 @@ tr.best td strong { color: var(--accent); }
   font-style: italic;
 }
 
+/* ---------- 연락처 타일 ---------- */
+.tile-contact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+}
+.tile-contact h2 { margin-bottom: 0; }
+.tile-contact .kicker { margin-bottom: 0.8rem; }
+
 /* ---------- 접근성 ---------- */
 a:focus-visible,
 button:focus-visible {
@@ -554,6 +620,7 @@ button:focus-visible {
 /* ---------- 반응형 ---------- */
 @media (max-width: 1024px) {
   .two-col, .two-col.lean, .three-col { grid-template-columns: 1fr; }
+  .stack-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* 1단에서는 4개 카드가 세로로 쌓인다 */
   .proj-grid { grid-template-columns: 1fr; }
   .proj-card { min-height: 168px; }
@@ -564,6 +631,13 @@ button:focus-visible {
   .arch-box { word-break: keep-all; }
 }
 
+@media (max-width: 860px) {
+  /* 인트로가 전체 폭을 차지하고 보조 타일이 아래 2단으로 깔린다 */
+  .hero-bento .tile-intro { grid-column: span 6; }
+  .hero-bento .tile-stat { grid-column: span 3; }
+  .hero-bento .tile-fields { grid-column: span 3; }
+}
+
 @media (max-width: 560px) {
   :root { --gutter: 5vw; }
   .nav-links { gap: 0.9rem; }
@@ -571,8 +645,11 @@ button:focus-visible {
   .nav-links .nav-gh { font-size: 0.76rem; padding: 0.32rem 0.6rem; }
   /* 좁은 화면에서는 연락처 링크를 접는다 — 푸터에서 항상 도달 가능 */
   .nav-links .nav-contact { display: none; }
-  .meta-row { flex-direction: column; }
-  .meta-row .k { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+  .hero-bento .tile-stat,
+  .hero-bento .tile-fields { grid-column: span 6; }
+  .hero-bento .tile-gh { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .stack-bento { grid-template-columns: 1fr; }
+  .tile-contact { flex-direction: column; align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
