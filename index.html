@@ -141,7 +141,7 @@
                 <div class="table-wrap">
                   <table>
                     <thead>
-                      <tr><th>모델</th><th>Accuracy</th><th>F1</th></tr>
+                      <tr><th scope="col">모델</th><th scope="col">Accuracy</th><th scope="col">F1</th></tr>
                     </thead>
                     <tbody>
                       <tr><td>LSTM (비사전학습)</td><td>0.763</td><td>0.753</td></tr>
@@ -257,41 +257,26 @@
     <section class="section" id="stack" aria-label="기술 스택">
       <div class="kicker">Stack</div>
       <h2>기술 스택</h2>
-      <div class="bento stack-bento">
-        <div class="tile">
-          <span class="tile-k">Languages</span>
-          <span class="tile-v">Python · Java · TypeScript · JavaScript · C++ · C · C#</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">Frontend</span>
-          <span class="tile-v">React 19 · Vite · TypeScript · Tailwind CSS</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">Backend</span>
-          <span class="tile-v">Spring Boot 3.5 · FastAPI · JPA · Flyway</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">Data</span>
-          <span class="tile-v">PostgreSQL + pgvector · Redis · Chroma</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">LLM / RAG</span>
-          <span class="tile-v">LangGraph · LangChain · Ollama · Hugging Face · sentence-transformers</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">ML</span>
-          <span class="tile-v">PyTorch · TensorFlow · scikit-learn · LightGBM · XGBoost · MLflow</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">Infra</span>
-          <span class="tile-v">Docker Compose · nginx · GitHub Actions · OCI</span>
-        </div>
-        <div class="tile">
-          <span class="tile-k">Graphics</span>
-          <span class="tile-v">Unity · VFX</span>
-        </div>
+      <div class="table-wrap narrow">
+        <table>
+          <thead>
+            <tr><th scope="col">구성</th><th scope="col">기술</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Languages</strong></td><td>Python · Java · TypeScript · JavaScript · C++ · C · C#</td></tr>
+            <tr><td><strong>Frontend</strong></td><td>React 19 · Vite · TypeScript · Tailwind CSS</td></tr>
+            <tr><td><strong>Backend</strong></td><td>Spring Boot 3.5 · FastAPI · JPA · Flyway</td></tr>
+            <tr><td><strong>Data</strong></td><td>PostgreSQL + pgvector · Redis · Chroma</td></tr>
+            <tr><td><strong>LLM / RAG</strong></td><td>LangGraph · LangChain · Ollama · Hugging Face · sentence-transformers</td></tr>
+            <tr><td><strong>ML</strong></td><td>PyTorch · TensorFlow · scikit-learn · LightGBM · XGBoost · MLflow</td></tr>
+            <tr><td><strong>Infra</strong></td><td>Docker Compose · nginx · GitHub Actions · OCI</td></tr>
+            <tr><td><strong>Graphics</strong></td><td>Unity · VFX</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">각 프로젝트의 상세 스택과 버전 근거는 저장소 README에 정리되어 있습니다.</td></tr>
+          </tfoot>
+        </table>
       </div>
-      <p class="note">각 프로젝트의 상세 스택과 버전 근거는 저장소 README에 정리되어 있습니다.</p>
     </section>
 
   </main>

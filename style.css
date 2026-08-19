@@ -471,12 +471,6 @@ a.tile-v:hover { text-decoration: underline; }
 .card.accent2-l { border-left: 3px solid var(--accent-2); }
 .card.accent3-l { border-left: 3px solid var(--accent-3); }
 
-/* ---------- 스택 벤토 ---------- */
-.stack-bento {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: 1100px;
-}
-
 /* ---------- 리스트 ---------- */
 ul.clean { list-style: none; }
 ul.clean li {
@@ -510,8 +504,15 @@ td { color: var(--muted); }
 td strong { color: var(--text); }
 tr.best td { background: rgba(255, 122, 89, 0.08); }
 tr.best td strong { color: var(--accent); }
+tfoot td {
+  font-size: 0.82rem;
+  font-style: italic;
+  border-bottom: none;
+  padding-top: 0.9rem;
+}
 
 .table-wrap { overflow-x: auto; }
+.table-wrap.narrow { max-width: 920px; }
 
 /* ---------- 아키텍처 플로우 ---------- */
 .arch-flow {
@@ -620,7 +621,6 @@ button:focus-visible {
 /* ---------- 반응형 ---------- */
 @media (max-width: 1024px) {
   .two-col, .two-col.lean, .three-col { grid-template-columns: 1fr; }
-  .stack-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* 1단에서는 4개 카드가 세로로 쌓인다 */
   .proj-grid { grid-template-columns: 1fr; }
   .proj-card { min-height: 168px; }
@@ -648,7 +648,6 @@ button:focus-visible {
   .hero-bento .tile-stat,
   .hero-bento .tile-fields { grid-column: span 6; }
   .hero-bento .tile-gh { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-  .stack-bento { grid-template-columns: 1fr; }
   .tile-contact { flex-direction: column; align-items: flex-start; }
 }
 
