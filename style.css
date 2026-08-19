@@ -14,7 +14,6 @@
   --accent: #ff7a59;
   --accent-2: #4fd1c5;
   --accent-3: #a78bfa;
-  --grid: rgba(255, 255, 255, 0.035);
 
   /* ---- 액센트 틴트(타일 배경/테두리) — 각 액센트를 배경 밝기로 낮춘 값 ---- */
   --tint-1-bg: #1c1713;
@@ -56,11 +55,6 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
-  /* 은은한 도트 그리드 — 페이지 전체에 한 번만 깐다 */
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 /* 상단 대기감 — 액센트 라디얼 (고정, 클릭 통과) */
@@ -239,20 +233,12 @@ a.tile-v {
 }
 a.tile-v:hover { text-decoration: underline; }
 
-/* ---------- 히어로 벤토 ---------- */
-.hero-bento {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.hero-bento .tile-intro {
-  grid-column: span 4;
-  grid-row: span 2;
+/* ---------- 히어로 ---------- */
+.tile-intro {
   justify-content: center;
   gap: 0;
   padding: clamp(1.8rem, 1.2rem + 2vw, 3rem);
 }
-.hero-bento .tile-stat { grid-column: span 2; justify-content: center; }
-.hero-bento .tile-fields { grid-column: span 2; justify-content: center; }
-.hero-bento .tile-gh { grid-column: span 6; flex-direction: row; align-items: baseline; justify-content: space-between; }
 
 .eyebrow {
   font-family: var(--font-mono);
@@ -269,6 +255,12 @@ a.tile-v:hover { text-decoration: underline; }
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
 }
 
+/* ---------- 한눈에 벤토 ---------- */
+.about-bento {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-line { display: flex; align-items: baseline; gap: 0.6rem; }
 .stat-num {
   font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
   font-weight: 800;
@@ -276,6 +268,14 @@ a.tile-v:hover { text-decoration: underline; }
   color: var(--accent-2);
 }
 .stat-label { font-size: 0.88rem; color: var(--muted); }
+
+.tile-d {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+  word-break: keep-all;
+  margin-top: 0.4rem;
+}
 
 .scroll-cue {
   margin-top: 2.6rem;
@@ -632,10 +632,7 @@ button:focus-visible {
 }
 
 @media (max-width: 860px) {
-  /* 인트로가 전체 폭을 차지하고 보조 타일이 아래 2단으로 깔린다 */
-  .hero-bento .tile-intro { grid-column: span 6; }
-  .hero-bento .tile-stat { grid-column: span 3; }
-  .hero-bento .tile-fields { grid-column: span 3; }
+  .about-bento { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
@@ -645,9 +642,6 @@ button:focus-visible {
   .nav-links .nav-gh { font-size: 0.76rem; padding: 0.32rem 0.6rem; }
   /* 좁은 화면에서는 연락처 링크를 접는다 — 푸터에서 항상 도달 가능 */
   .nav-links .nav-contact { display: none; }
-  .hero-bento .tile-stat,
-  .hero-bento .tile-fields { grid-column: span 6; }
-  .hero-bento .tile-gh { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .tile-contact { flex-direction: column; align-items: flex-start; }
 }
 
