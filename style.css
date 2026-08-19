@@ -1,6 +1,6 @@
 /* ============================================================
-   고무서 · AI Projects — 보고서 덱 디자인 시스템 적용
-   방향성: 다크 에디토리얼 (dark editorial)
+   고무서 · AI Projects — 다크 에디토리얼 웹사이트
+   슬라이드(덱) 골격을 걷어내고 자연 높이 섹션 + 고정 내비로 재구성
    ============================================================ */
 
 :root {
@@ -21,6 +21,11 @@
     "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
+  /* ---- 레이아웃 ---- */
+  --nav-h: 60px;
+  --gutter: max(6vw, (100% - 1200px) / 2);
+  --space-section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+
   /* ---- 모션 ---- */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 250ms;
@@ -30,6 +35,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 앵커 이동 시 고정 내비에 제목이 가리지 않게 한다 */
+  scroll-padding-top: calc(var(--nav-h) + 16px);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -40,6 +47,11 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
+  /* 은은한 도트 그리드 — 페이지 전체에 한 번만 깐다 */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* 상단 대기감 — 액센트 라디얼 (고정, 클릭 통과) */
@@ -53,26 +65,79 @@ body {
     radial-gradient(90% 55% at 100% 0%, rgba(167, 139, 250, 0.08), transparent 55%);
 }
 
-/* ---------- 슬라이드 골격 ---------- */
-.slide {
+/* ---------- 고정 내비게이션 ---------- */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: rgba(14, 17, 22, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand .accent { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links .nav-gh {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.nav-links .nav-gh:hover { border-color: var(--accent); }
+
+/* ---------- 섹션 골격 ---------- */
+.section {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  /* 모바일 브라우저 주소창을 뺀 실제 보이는 높이 */
-  min-height: 100svh;
+  padding: var(--space-section) var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 히어로만 화면을 넉넉히 차지한다 (내비 높이 제외) */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* 광폭에서는 좌우 여백을 키워 본문 폭을 1360px로 묶는다 */
-  --gutter: max(8vw, (100% - 1360px) / 2);
-  /* 하단 패딩은 footer-label / pageno 영역(3.5vh + 텍스트)을 비워 둔다 */
-  padding: 7vh var(--gutter) 11vh;
-  border-bottom: 1px solid var(--line);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+  margin-top: var(--nav-h);
 }
+
+.site-footer { border-bottom: none; }
 
 /* ---------- 타이포그래피 ---------- */
 h1 {
@@ -128,24 +193,13 @@ strong { color: var(--text); font-weight: 650; }
   flex: none;
 }
 
-/* ---------- 슬라이드 푸터 ---------- */
-.pageno,
-.footer-label {
-  position: absolute;
-  bottom: 3.5vh;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-}
-.pageno { right: var(--gutter); font-size: 0.78rem; color: var(--muted); }
-.footer-label { left: var(--gutter); color: var(--line); }
-
-/* ---------- 표지 ---------- */
-.doc-type {
+/* ---------- 히어로 ---------- */
+.eyebrow {
   font-family: var(--font-mono);
   color: var(--muted);
   letter-spacing: 0.3em;
-  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
   margin-bottom: 2rem;
 }
 
@@ -178,9 +232,19 @@ strong { color: var(--text); font-weight: 650; }
 .meta-row .v a { color: var(--accent-2); text-decoration: none; }
 .meta-row .v a:hover { text-decoration: underline; }
 
-/* ---------- 프로젝트 그리드 ---------- */
-#projects { padding-top: 5.5vh; padding-bottom: 9vh; }
+.scroll-cue {
+  margin-top: 3.2rem;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.scroll-cue:hover { color: var(--accent); transform: translateY(3px); }
 
+/* ---------- 프로젝트 그리드 ---------- */
 .proj-hint {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -194,8 +258,6 @@ strong { color: var(--text); font-weight: 650; }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.2rem;
-  flex: 1;
-  min-height: 0;
 }
 
 .proj-card {
@@ -484,16 +546,16 @@ button:focus-visible {
   background: var(--accent);
   color: var(--bg);
   padding: 0.6rem 1rem;
-  z-index: 10;
+  z-index: 30;
   font-weight: 650;
 }
-.skip-link:focus { left: 8vw; top: 1rem; }
+.skip-link:focus { left: 6vw; top: calc(var(--nav-h) + 8px); }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1024px) {
   .two-col, .two-col.lean, .three-col { grid-template-columns: 1fr; }
-  /* 1단에서는 4개 카드가 세로로 쌓이므로 슬라이드 높이를 자라게 둔다 */
-  .proj-grid { grid-template-columns: 1fr; flex: none; }
+  /* 1단에서는 4개 카드가 세로로 쌓인다 */
+  .proj-grid { grid-template-columns: 1fr; }
   .proj-card { min-height: 168px; }
   /* 좁은 화면에서는 상세를 덮어씌우는 대신 펼친 카드만 남기고 페이지가 늘어나게 한다 */
   .proj-grid.has-open .proj-card:not(.is-open) { display: none; }
@@ -503,8 +565,12 @@ button:focus-visible {
 }
 
 @media (max-width: 560px) {
-  .slide { --gutter: 6vw; padding: 6vh var(--gutter); }
-  .pageno, .footer-label { display: none; }
+  :root { --gutter: 5vw; }
+  .nav-links { gap: 0.9rem; }
+  .nav-links a:not(.nav-gh) { font-size: 0.82rem; }
+  .nav-links .nav-gh { font-size: 0.76rem; padding: 0.32rem 0.6rem; }
+  /* 좁은 화면에서는 연락처 링크를 접는다 — 푸터에서 항상 도달 가능 */
+  .nav-links .nav-contact { display: none; }
   .meta-row { flex-direction: column; }
   .meta-row .k { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
 }
@@ -518,6 +584,7 @@ button:focus-visible {
 @media print {
   html { scroll-behavior: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .slide { min-height: 100vh; page-break-after: always; break-after: page; }
-  .glow { display: none; }
+  .site-nav, .glow, .scroll-cue { display: none; }
+  .section { page-break-inside: avoid; }
+  .hero { min-height: auto; margin-top: 0; }
 }
