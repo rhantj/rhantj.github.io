@@ -236,6 +236,8 @@ a.tile-v:hover { text-decoration: underline; }
 /* ---------- 히어로 ---------- */
 .tile-intro {
   justify-content: center;
+  align-items: center;
+  text-align: center;
   gap: 0;
   padding: clamp(1.8rem, 1.2rem + 2vw, 3rem);
 }
@@ -251,7 +253,7 @@ a.tile-v:hover { text-decoration: underline; }
 
 .hero-sub {
   max-width: 640px;
-  margin-top: 1.4rem;
+  margin: 1.4rem auto 0;
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
 }
 
@@ -279,7 +281,7 @@ a.tile-v:hover { text-decoration: underline; }
 
 .scroll-cue {
   margin-top: 2.6rem;
-  align-self: flex-start;
+  align-self: center;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
