@@ -400,9 +400,10 @@ a.tile-v:hover { text-decoration: underline; }
   border-color: var(--c);
   transform-origin: top left;
 }
+.proj-card.is-open { cursor: zoom-out; }
 .proj-card.is-open .proj-head {
   height: auto;
-  cursor: default;
+  cursor: zoom-out;
 }
 /* 상세 본문 첫 문단이 같은 내용을 다시 말하므로 요약 줄은 감춘다 */
 .proj-card.is-open .proj-head .mini-tags,

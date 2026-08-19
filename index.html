@@ -386,6 +386,15 @@
           card.classList.contains('is-open') ? collapse(card) : open(card);
         });
         el.close.addEventListener('click', function () { collapse(card); });
+        /* 펼친 카드는 링크·버튼을 제외한 아무 곳이나 한 번 더 누르면 접힌다 */
+        card.addEventListener('click', function (e) {
+          if (!card.classList.contains('is-open')) return;
+          if (e.target.closest('a, button')) return;
+          /* 드래그로 텍스트를 선택한 직후의 click에는 접지 않는다 — 복사 동작 보호 */
+          var sel = window.getSelection && window.getSelection();
+          if (sel && !sel.isCollapsed) return;
+          collapse(card);
+        });
         card.addEventListener('transitionend', function (e) {
           /* transform 인라인 값이 남으면 CSS의 hover 리프트를 영구히 덮어쓴다 */
           if (e.propertyName === 'transform') {
