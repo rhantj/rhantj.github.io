@@ -257,25 +257,6 @@ a.tile-v:hover { text-decoration: underline; }
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
 }
 
-/* 게임 페이지로 가는 보조 동선 — 본문 흐름을 끊지 않게 알약 형태로 둔다 */
-.hero-cta {
-  margin-top: 1.8rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-3);
-  text-decoration: none;
-  border: 1px solid var(--tint-3-line);
-  border-radius: 999px;
-  background: var(--tint-3-bg);
-  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-.hero-cta:hover { border-color: var(--accent-3); transform: translateY(-2px); }
-
 /* ---------- 한눈에 벤토 ---------- */
 .about-bento {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -296,33 +277,6 @@ a.tile-v:hover { text-decoration: underline; }
   line-height: 1.6;
   word-break: keep-all;
   margin-top: 0.4rem;
-}
-
-/* 벤토 마지막 줄을 가로로 가득 채우는 링크 타일 */
-.tile-wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  text-decoration: none;
-  border-color: var(--tint-3-line);
-  background: linear-gradient(180deg, var(--tint-3-bg), var(--bg));
-  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-.tile-wide:hover { border-color: var(--accent-3); transform: translateY(-3px); }
-
-.tile-wide-main { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-.tile-wide .tile-v { font-size: 1.05rem; font-weight: 650; }
-.tile-wide .tile-d { margin-top: 0.2rem; max-width: 62ch; }
-
-.tile-go {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-3);
-  white-space: nowrap;
 }
 
 .scroll-cue {
@@ -692,7 +646,6 @@ button:focus-visible {
   /* 좁은 화면에서는 연락처 링크를 접는다 — 푸터에서 항상 도달 가능 */
   .nav-links .nav-contact { display: none; }
   .tile-contact { flex-direction: column; align-items: flex-start; }
-  .tile-wide { flex-direction: column; align-items: flex-start; gap: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
